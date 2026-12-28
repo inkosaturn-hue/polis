@@ -27,8 +27,8 @@ export default function PlayerHeader({ profile, tasks, habits, challengeIds, onC
   const challengeActive = challengeIds.length === 3;
 
   return <>
-    <div className="sticky top-0 z-40 bg-[#2196f3] text-white material-shadow dark:bg-[#1565c0]">
-      <div className="relative flex h-16 items-center justify-between px-4">
+    <div className="today-header sticky top-0 z-40 bg-[#2196f3] text-white material-shadow dark:bg-[#1565c0]">
+      <div className="today-header__titlebar relative flex items-center justify-between px-4">
         <button onClick={onMenu} className="p-2 -ml-2" aria-label="Abrir menu"><Menu size={28} /></button>
         <div className="absolute left-1/2 -translate-x-1/2 text-center leading-tight">
           <h1 className="text-[26px] font-bold">Today</h1>
@@ -42,45 +42,45 @@ export default function PlayerHeader({ profile, tasks, habits, challengeIds, onC
       </div>
     </div>
 
-    <header className="relative overflow-hidden bg-[#2196f3] text-white dark:bg-[#1565c0]">
+    <header className="today-header relative overflow-hidden bg-[#2196f3] text-white dark:bg-[#1565c0]">
       <div className="pointer-events-none absolute -top-20 -right-28 h-80 w-80 rotate-12 bg-white/5" />
       <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-white/[.03]" />
 
-      <div className="relative grid grid-cols-[80px_minmax(0,1fr)_80px] items-start gap-3 px-4 pb-3 pt-3">
-        <button onClick={onProfile} className="w-20 shrink-0 pt-2 text-center" aria-label="Abrir perfil">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-white/70 bg-[#d7e7ef]"><CircleUserRound size={58} className="text-[#795548]" /></div>
+      <div className="today-header__player-row">
+        <button onClick={onProfile} className="today-header__profile text-center" aria-label="Abrir perfil">
+          <div className="today-header__profile-avatar mx-auto flex items-center justify-center overflow-hidden rounded-full border-2 border-white/70 bg-[#d7e7ef]"><CircleUserRound size={58} className="text-[#795548]" /></div>
           <p className="mt-1 truncate text-[13px]">{profile.displayName || 'Novice'}</p>
         </button>
 
-        <div className="min-w-0 space-y-2 pt-2">
+        <div className="today-header__bars">
           <ProgressBar icon={<Heart size={24} fill="currentColor" />} value={profile.health} max={profile.maxHealth} label={`${profile.health} / ${profile.maxHealth}`} color="#e60000" height="h-5" />
           <div className="pr-3"><ProgressBar icon={<span className="text-[15px] font-bold">{profile.level}</span>} value={profile.xp} max={profile.xpToNext} label={`${profile.xp} / ${profile.xpToNext}`} color="#ffb51b" height="h-5" /></div>
         </div>
 
-        <button onClick={onPet} className="w-20 shrink-0 pt-3 text-center" aria-label="Abrir cuidados do pet">
-          <div className="mx-auto flex h-[78px] w-[78px] items-center justify-center overflow-hidden rounded-full border-2 border-white bg-white"><img src="/mypoli-owl.png" alt="" className="h-full w-full object-cover" /></div>
+        <button onClick={onPet} className="today-header__pet text-center" aria-label="Abrir cuidados do pet">
+          <div className="today-header__pet-avatar mx-auto flex items-center justify-center overflow-hidden rounded-full border-2 border-white bg-white"><img src="/mypoli-owl.png" alt="" className="h-full w-full object-cover" /></div>
           <p className="mt-1 truncate text-[13px]">{profile.petName || 'Nomear pet'}</p>
         </button>
       </div>
 
-      <div className="relative grid grid-cols-[80px_minmax(0,1fr)_80px] items-start gap-3 px-4 pb-3">
-        <div className="flex w-20 items-start justify-center gap-2 pt-1">
-          <Currency icon={<Coins size={24} fill="currentColor" />} value={profile.coins} color="text-[#ffe34d]" />
-          <Currency icon={<Diamond size={23} fill="currentColor" />} value={profile.diamonds} color="text-[#d5f3ff]" />
+      <div className="today-header__stats-row">
+        <div className="today-header__currency">
+          <Currency icon={<Coins className="currency-icon" fill="currentColor" />} value={profile.coins} color="text-[#ffe34d]" />
+          <Currency icon={<Diamond className="currency-icon" fill="currentColor" />} value={profile.diamonds} color="text-[#d5f3ff]" />
         </div>
-        <div className="col-start-2 grid min-w-0 grid-cols-6 items-start gap-1">
+        <div className="attributes-row">
           {ATTRIBUTE_LIST.map((attribute) => {
             const Icon = ATTRIBUTE_ICONS[attribute.id];
             const level = profile.attributes[attribute.id] ?? 1;
             const currentXp = profile.attributeXp?.[attribute.id] ?? 0;
             const nextXp = attributeXpToNext(level);
-            return <Attribute key={attribute.id} id={attribute.id} level={level} color={attribute.color} progress={(currentXp / nextXp) * 100} icon={<Icon size={20} strokeWidth={2.2} />} onClick={() => onAttribute(attribute.id)} />;
+            return <Attribute key={attribute.id} id={attribute.id} level={level} color={attribute.color} progress={(currentXp / nextXp) * 100} icon={<Icon className="attribute-icon" strokeWidth={2.2} />} onClick={() => onAttribute(attribute.id)} />;
           })}
         </div>
-        <div />
+        <div className="today-header__pet-space" />
       </div>
 
-      <div className="grid grid-cols-4 border-t border-white/20 bg-[#1e88e5]/65 py-2.5 text-center">
+      <div className="today-header__metrics grid grid-cols-4 border-t border-white/20 bg-[#1e88e5]/65 text-center">
         <Metric value={`${completedTasks}/${tasks.length}`} label="Quests Done" />
         <Metric value={`${completedHabits}/${habits.length}`} label="Habits Done" />
         <Metric value={`${formatFocus(completedFocus)}/${formatFocus(totalFocus)}`} label="Focus Time" />
@@ -95,16 +95,16 @@ function ProgressBar({ icon, value, max, label, color, height }: { icon: ReactNo
 }
 
 function Currency({ icon, value, color }: { icon: ReactNode; value: number; color: string }) {
-  return <div className={`flex w-7 flex-col items-center gap-0.5 text-[11px] ${color}`}><span>{icon}</span><span>{value}</span></div>;
+  return <div className={`currency-item flex flex-col items-center gap-0.5 text-[11px] ${color}`}><span>{icon}</span><span>{value}</span></div>;
 }
 
 function Attribute({ id, level, color, progress, icon, onClick }: { id: AttributeId; level: number; color: string; progress: number; icon: ReactNode; onClick: () => void }) {
   const safeProgress = Math.max(0, Math.min(100, progress));
-  return <button onClick={onClick} className="flex min-w-0 flex-col items-center text-white" aria-label={`Abrir ${id}`}>
-    <span className="relative flex h-10 w-10 items-center justify-center rounded-full p-[3px]" style={{ background: `conic-gradient(${color} ${safeProgress}%, rgba(255,255,255,.34) ${safeProgress}% 100%)` }}>
+  return <button onClick={onClick} className="attribute-item text-white" aria-label={`Abrir ${id}`}>
+    <span className="attribute-circle relative flex items-center justify-center rounded-full p-[3px]" style={{ background: `conic-gradient(${color} ${safeProgress}%, rgba(255,255,255,.34) ${safeProgress}% 100%)` }}>
       <span className="flex h-full w-full items-center justify-center rounded-full bg-white" style={{ color }}>{icon}</span>
     </span>
-    <span className="mt-1 text-[12px] font-bold leading-4">{level}</span>
+    <span className="attribute-value text-[12px] font-bold leading-4">{level}</span>
   </button>;
 }
 
