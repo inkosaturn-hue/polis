@@ -239,7 +239,7 @@ function App() {
         : <MonthView tasks={tasks} onOpenTask={openFocus} onEditTask={openEdit} />;
 
   return <div className="min-h-dvh bg-[#f4f4f4] font-sans text-zinc-900 dark:bg-zinc-950 dark:text-white">
-    <div className="mx-auto w-full max-w-[832px]">
+    <div className="mx-auto max-w-md">
       {screen === 'main' && mainContent}
       {screen === 'bucket' && <BucketList tasks={tasks.filter((task) => !task.date)} onOpenTask={openFocus} onEditTask={openEdit} onDeleteTask={deleteTask} onDuplicateTask={duplicateTask} onOpenMenu={() => setMenuOpen(true)} onAddTask={openNew} />}
       {screen === 'challenge' && <DailyChallenge tasks={tasks.filter((task) => task.date === todayISO())} challengeIds={challengeIds} profile={profile} onChange={setChallengeIds} onBack={() => setScreen('main')} onToggleTask={toggleTask} />}
