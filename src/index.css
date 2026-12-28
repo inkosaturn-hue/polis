@@ -70,8 +70,9 @@ button {
 }
 
 .today-header__player-row {
-  gap: 0;
-  padding-top: 2px;
+  grid-template-columns: 80px minmax(0, 1fr) 80px;
+  column-gap: 12px;
+  padding-top: 0;
   padding-bottom: 0;
 }
 
@@ -82,8 +83,8 @@ button {
 }
 
 .today-header__profile-avatar {
-  width: clamp(52px, 7.7cqw, 64px);
-  height: clamp(52px, 7.7cqw, 64px);
+  width: 64px;
+  height: 64px;
 }
 
 .today-header__profile-avatar svg {
@@ -92,27 +93,30 @@ button {
 }
 
 .today-header__pet-avatar {
-  width: clamp(64px, 9.4cqw, 78px);
-  height: clamp(64px, 9.4cqw, 78px);
+  width: 78px;
+  height: 78px;
 }
 
 .today-header__bars {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   align-self: center;
   padding-top: 2px;
 }
 
 .today-header__stats-row {
-  grid-template-columns: var(--side-width) var(--attributes-width) var(--side-width);
-  justify-content: space-between;
+  grid-template-columns: 76px var(--attributes-width) 1fr;
+  column-gap: 4px;
+  justify-content: start;
   min-height: calc(var(--attribute-size) + (var(--attribute-size) * 0.12) + 25px);
-  padding-bottom: 4px;
+  padding-bottom: 0;
 }
 
 .today-header__currency {
+  position: relative;
+  left: 8px;
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -131,7 +135,7 @@ button {
 
 .attributes-row {
   position: relative;
-  top: -10px;
+  top: -3px;
   display: flex;
   flex-direction: row;
   align-items: flex-start;
@@ -167,6 +171,9 @@ button {
 }
 
 .today-header__metrics {
+  position: relative;
+  top: -3px;
+  margin-bottom: -3px;
   padding-block: 8px;
 }
 

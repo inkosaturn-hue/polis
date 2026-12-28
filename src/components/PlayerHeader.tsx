@@ -47,7 +47,7 @@ export default function PlayerHeader({ profile, tasks, habits, challengeIds, onC
       <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-white/[.03]" />
 
       <div className="today-header__player-row">
-        <button onClick={onProfile} className="today-header__profile text-center" aria-label="Abrir perfil">
+        <button onClick={onProfile} className="today-header__profile pt-2 text-center" aria-label="Abrir perfil">
           <div className="today-header__profile-avatar mx-auto flex items-center justify-center overflow-hidden rounded-full border-2 border-white/70 bg-[#d7e7ef]"><CircleUserRound size={58} className="text-[#795548]" /></div>
           <p className="mt-1 truncate text-[13px]">{profile.displayName || 'Novice'}</p>
         </button>
@@ -57,7 +57,7 @@ export default function PlayerHeader({ profile, tasks, habits, challengeIds, onC
           <div className="pr-3"><ProgressBar icon={<span className="text-[15px] font-bold">{profile.level}</span>} value={profile.xp} max={profile.xpToNext} label={`${profile.xp} / ${profile.xpToNext}`} color="#ffb51b" height="h-5" /></div>
         </div>
 
-        <button onClick={onPet} className="today-header__pet text-center" aria-label="Abrir cuidados do pet">
+        <button onClick={onPet} className="today-header__pet pt-3 text-center" aria-label="Abrir cuidados do pet">
           <div className="today-header__pet-avatar mx-auto flex items-center justify-center overflow-hidden rounded-full border-2 border-white bg-white"><img src="/mypoli-owl.png" alt="" className="h-full w-full object-cover" /></div>
           <p className="mt-1 truncate text-[13px]">{profile.petName || 'Nomear pet'}</p>
         </button>
