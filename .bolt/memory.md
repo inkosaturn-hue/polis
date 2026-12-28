@@ -12,13 +12,14 @@
 ## Visual design & UX direction
 
 - Header is the key visual zone: pet image + profile + XP bar at top; currencies (coins/diamonds) and six attribute icon circles close to it; stats row (Focus Time, Habits Done, etc.) below.
-- Attribute icons: smaller circular badges, evenly distributed using real available width, increased gap between them, reduced vertical gap above the stats row.
-- Layout uses responsive width variables at the header band level so scaling propagates correctly; avoid compressing icon rows.
+- Attribute icons: smaller circular badges, evenly distributed using real available width, positioned higher; small vertical offsets (~10px) are enough — avoid large shifts.
+- Do NOT scale the whole app/screen width or global layout to fix a local header issue; scope changes to the targeted region only.
 - User values minimal-change iteration: adjust only the targeted region, preserve all icons, texts, data, and functionality.
 
 ## Decisions, constraints & rationale
 
-- Two-row header structure reworked: upper band for currencies + attributes with tighter vertical padding, stats row moved up to reduce empty space; header height may grow if needed for spacing.
+- A previous full-screen width amplification was rejected by the user and reverted; app width restored to original behavior.
+- Attribute band elevation achieved via small vertical offset only, leaving coins, pet, profile, bars, and stats untouched.
 - Validation via build/type check after each layout edit (visual preview not always available in environment).
 
 ## Open questions & assumptions

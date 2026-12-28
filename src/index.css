@@ -130,6 +130,8 @@ button {
 }
 
 .attributes-row {
+  position: relative;
+  top: -10px;
   display: flex;
   flex-direction: row;
   align-items: flex-start;
